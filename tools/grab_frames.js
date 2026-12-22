@@ -11,7 +11,7 @@ srv.listen(0, async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await b.newPage({ viewport: { width: 720, height: 1280 } });
   await p.goto(`http://localhost:${srv.address().port}/${project}/index.html`); await p.waitForFunction(() => window.READY === true, null, { timeout: 60000 });
-  await p.evaluate(([d, y]) => { window.DOLLY = d; window.DY = y; }, [Number(dolly || 0), Number(dy || 0)]);
-  for (const t of TS) { await p.evaluate(t => { render(t); if (window.DOLLY && window.__dolly) window.__dolly(window.DOLLY, window.DY || 0); document.getElementById('ui').getContext('2d').clearRect(0, 0, 720, 1280); }, t); await (await p.$('#stage')).screenshot({ path: `${OUT}/raw_${t}.png` }); }
+  await p.evaluate(([d, y]) => { window.NOTEXT = true; window.DOLLY = d; window.DY = y; }, [Number(dolly || 0), Number(dy || 0)]);
+  for (const t of TS) { await p.evaluate(t => { render(t); if (window.DOLLY && window.__dolly) window.__dolly(window.DOLLY, window.DY || 0); const ui = document.getElementById('ui'); if (ui) ui.getContext('2d').clearRect(0, 0, 720, 1280); }, t); await (await p.$('#stage')).screenshot({ path: `${OUT}/raw_${t}.png` }); }
   await b.close(); srv.close();
 });
