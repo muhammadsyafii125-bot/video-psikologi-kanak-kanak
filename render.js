@@ -15,7 +15,7 @@ if (!project || !mode || !out) { console.log('usage: node render.js <project> pr
 srv.listen(0, async () => {
   const port = srv.address().port;
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const p = await b.newPage({ viewport: { width: 720, height: 1280 } });
+  const p = await b.newPage({ viewport: { width: 720, height: 1280 }, deviceScaleFactor: /^(stickman|chibi)$/.test(project) ? 1 : 1.5 }) /* 2D styles render at native 1080x1920 */;
   p.on('console', m => { if (m.type() === 'error') console.log('PAGE', m.text()); });
   p.on('pageerror', e => console.log('PAGEERR', e.message));
   await p.goto(`http://localhost:${port}/${project}/index.html`); await p.waitForFunction(() => window.READY === true, null, { timeout: 60000 });

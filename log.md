@@ -5,3 +5,4 @@
 | 2026-12-21 | 01 | Rotan vs Bimbingan | chibi |
 | 2026-12-22 | 02 | Sabar vs Marah | stickman |
 | 2026-12-22 | 02b | Jangan Paksa vs Tarik Hati | split |
+| 2026-12-22 | 02b | Jangan Paksa vs Tarik Hati (versi close-up) | split |

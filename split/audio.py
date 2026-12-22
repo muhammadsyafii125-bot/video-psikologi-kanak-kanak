@@ -1,4 +1,4 @@
-"""Short emotional loop for split-screen episodes. usage: python3 audio.py out.wav [duration] [hug_time]"""
+"""Short emotional loop for split-screen episodes. usage: python3 audio.py out.wav [duration] [hug_time] [swing_time] [fear_start] [fear_end]"""
 import numpy as np, wave, sys
 SR = 44100; DUR = float(sys.argv[2]) if len(sys.argv) > 2 else 10.0; N = int(SR * DUR)
 t = np.arange(N) / SR
@@ -34,6 +34,20 @@ for bi in range(int(np.ceil(DUR / BAR))):
     if b0 >= HUG - .5:
         for k, m in enumerate(mel): note(music, b0 + [0, 1.5, 3][k] * BEAT, NOTE(m), 1.6, .05, decay=1.6, partials=(1, .3, .1))
 for i, f in enumerate([1046.5, 1318.5, 1568, 2093]): note(sfx, HUG + i * .08, f, 1.2, .035, decay=3, partials=(1,))
+if len(sys.argv) > 6:
+    SW, F0, F1 = map(float, sys.argv[4:7])
+    # tension: low drone rising into the swing, rod whoosh, impactless boom on the cut, heartbeat over the scared face
+    d0 = SW - 1.5; e = np.clip((t - d0) / 1.5, 0, 1) ** 2 * (t < SW + .1)
+    sfx += .16 * e * (np.sin(2 * np.pi * 55 * t) + .6 * np.sin(2 * np.pi * 58.3 * t) + .35 * np.sin(2 * np.pi * 110 * t))
+    noise = rng.standard_normal(N); hp = noise - smooth(noise, 24); wh = np.exp(-((t - (SW + .38)) / .1) ** 2)
+    sfx += .3 * smooth(hp, 4) * wh
+    tt = np.clip(t - F0, 0, None); sfx += .5 * (t >= F0) * np.exp(-tt * 5) * np.sin(2 * np.pi * (42 * tt + 5 * (1 - np.exp(-tt * 9))))
+    b = F0 + .5
+    while b < F1:
+        for o, v in ((0, .5), (.2, .34)):
+            tt = np.clip(t - b - o, 0, None); sfx += v * (t >= b + o) * np.exp(-tt * 16) * np.sin(2 * np.pi * (52 * tt + 2.2 * (1 - np.exp(-tt * 25))))
+        b += .77
+    music *= 1 - .6 * np.clip((t - d0) / .8, 0, 1) * np.clip((F1 + .5 - t) / .6, 0, 1)
 music *= np.clip(t / .3, 0, 1) * np.clip((DUR - t) / .5, 0, 1)
 music = music / np.max(np.abs(music)) * .85
 out = music + sfx
