@@ -1,4 +1,4 @@
-# Aliran kerja video harian (setiap pagi, siap sekitar 9:00 pagi MYT)
+# Aliran kerja video harian (setiap petang, siap sekitar 7:00 malam MYT)
 
 1. Baca `log.md`; pilih topik **pertama yang belum dibuat** dalam `topics.md`.
 2. Cari 1–3 kajian sebenar untuk topik itu (carian kajian akademik). Catat penulis, tahun, jurnal dan dapatan yang betul. Jangan reka rujukan; jika tiada bukti kukuh, guna ayat umum tanpa angka.
