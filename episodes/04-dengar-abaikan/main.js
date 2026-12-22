@@ -1,13 +1,23 @@
 // Episode 04: Dengar vs Abaikan. "Journey" style: two parallel lives walk past age signs (5, 10, 15).
 // Top: every ignored feeling turns into a stone in the child's bag. Bottom: every heard feeling turns into a light.
-const TOTAL = 43, END = 35;
+const TOTAL = 48.6, END = 40.5;
+// Each panel runs on its own story clock so both reactions land at the same moment, in slow motion.
+// [video time, story time] pairs, strict JSON on one line each: audio.py reads them too.
+const WARP_T = [[0,0],[2.95,2.95],[4.15,3.3],[7.3,6.45],[8.5,6.7],[10.1,6.8],[13.5,10.9],[17.15,14.55],[18.7,14.9],[20.4,15.2],[24.6,19.8],[35.7,30.9],[39.2,32.2],[48.6,41]];
+const WARP_B = [[0,0],[2.95,2.95],[4.15,3.3],[8.5,7.65],[10.1,8.2],[13.5,10.9],[18.7,16.1],[20.4,16.7],[28.5,23.5],[35.7,30.7],[39.2,33.6],[48.6,43]];
+// Simultaneous close-ups: [zoom starts, zoom done, starts leaving, back to wide]
+const CLOSE = [[2.75, 3.25, 4.0, 4.5], [8.25, 8.8, 10.0, 10.6], [18.45, 19, 20.3, 20.9], [35.5, 36.4, 39.1, 40.5]];
+const warp = (m, t) => { let i = 0; while (i < m.length - 2 && t > m[i + 1][0]) i++; const [a, b] = [m[i], m[i + 1]]; return a[1] + (t - a[0]) * (b[1] - a[1]) / (b[0] - a[0]); };
+let NOW = 0;   // video time: faces, tears and breathing keep real speed while the story slows down
 const TXT = {
   handle: 'Psikologi Kanak-kanak', follow: 'Follow untuk lagi',
   endTop: ['DIA SELALU DISURUH DIAM.', 'JADI SEMUANYA DIA SIMPAN.'], endBot: ['DIA SELALU DIDENGARI.', 'JADI DIA MASIH BERCERITA.'],
   note: ['Cara ibu respon pada emosi anak umur 5 tahun', 'berkait dengan kawalan emosi pada umur 10 tahun'], ref: 'Perry et al. (2020) · Developmental Psychology · 404 anak',
 };
 const W = 720, H = 1280, MID = 600, G1 = 545, G2 = 960, TAU = Math.PI * 2;
-const c = document.getElementById('c'), g = c.getContext('2d');
+const c = document.getElementById('c'), main = c.getContext('2d'); let g = main;
+// blur once on a small copy: a canvas filter on every draw call is very slow without a GPU
+const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), soft1 = mk(W / 2, H / 2), soft2 = mk(W / 2, H / 2);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, soft = t => t * t * (3 - 2 * t);
 const prog = (t, a, d) => ease(clamp((t - a) / d));
@@ -63,7 +73,7 @@ function drawFace(m, t, lx, ly, tears) {
   const mo = .5 + .5 * Math.sin(t * 13);
   if (m === 'cry') { g.fillStyle = '#5b2036'; g.beginPath(); g.ellipse(10, 15, 6.5, 5 + 2.5 * mo, 0, 0, TAU); g.fill(); } else if (m === 'angry') { g.fillStyle = '#5b2036'; g.beginPath(); g.ellipse(11, 15, 5.5, 2 + 3 * mo, 0, 0, TAU); g.fill(); }
   else if (m === 'talk') { g.fillStyle = '#5b2036'; g.beginPath(); g.ellipse(11, 14, 4.5, 1.6 + 2.6 * mo, 0, 0, TAU); g.fill(); } else if (m === 'shock') { g.fillStyle = '#5b2036'; g.beginPath(); g.ellipse(11, 16, 3.6, 4.6, 0, 0, TAU); g.fill(); }
-  else if (m === 'happy' || m === 'smile') arc(10, 10, 6.5, .25, Math.PI - .25); else if (['sad', 'tired', 'worry'].includes(m)) arc(11, 19, 5.5, Math.PI + .35, -.35); else if (m === 'gulp') { seg([[5, 15], [8, 13.5], [11, 15.5], [14, 13.5], [17, 15]], 2.6, INK); } else ln(7, 14, 15, 14);
+  else if (m === 'happy' || m === 'smile') arc(10, 10, 6.5, .25, Math.PI - .25); else if (['sad', 'tired', 'worry'].includes(m)) { const q = tears ? Math.sin(t * 27) * .55 : 0; arc(11 + q, 19, 5.5 + q * .4, Math.PI + .35, -.35); } else if (m === 'gulp') { seg([[5, 15], [8, 13.5], [11, 15.5], [14, 13.5], [17, 15]], 2.6, INK); } else ln(7, 14, 15, 14);
   if (tears) [[L[0] - 3, 0], [R[0] + 3, .45]].forEach(([x, o]) => { const q = (t * (tears > 1 ? 1.7 : .55) + o) % 1; g.fillStyle = `rgba(130,205,255,${1 - q * .5})`; g.beginPath(); g.ellipse(x, 7 + q * 26, 2.6, 3.8, 0, 0, TAU); g.fill(); });
 }
 // returns world anchors (head, chest, hand, bag)
@@ -71,7 +81,7 @@ function person(o, t) {
   const p = o.pose, C = LOOK[o.look], s = o.s, F = o.f, hs = o.hs || 1, amp = o.amp || 0, ph = o.ph || 0;
   const fF = [...p.fF], fB = [...p.fB]; let hip = p.hip, aF = [...p.aF], aB = [...p.aB], lean = p.lean;
   if (amp > 0) { const st = (q) => [Math.cos(q) * 34, -Math.max(0, -Math.sin(q)) * 15]; const a = st(ph), b = st(ph + Math.PI); fF[0] = lerp(fF[0], a[0], amp); fF[1] = lerp(fF[1], a[1], amp); fB[0] = lerp(fB[0], b[0], amp); fB[1] = lerp(fB[1], b[1], amp); hip -= amp * (5 + 3 * Math.cos(ph * 2)); const sw = Math.cos(ph) * .55 * amp; if (!o.lockF) aF[0] -= sw; if (!o.lockB) aB[0] += sw; lean += .05 * amp; }
-  hip += Math.sin(t * 2.1 + s * 9) * .7;
+  hip += Math.sin(NOW * 2.1 + s * 9) * .7;
   const h = [0, -hip], n = [Math.sin(lean) * TOR, -hip - Math.cos(lean) * TOR], sh = [lerp(h[0], n[0], .9), lerp(h[1], n[1], .9)];
   const arm = ([a, b]) => { const e = [sh[0] + Math.sin(a) * ARM, sh[1] + Math.cos(a) * ARM]; return [sh, e, [e[0] + Math.sin(a + b) * ARM, e[1] + Math.cos(a + b) * ARM]]; };
   const A = arm(aF), B = arm(aB), R = HR * hs, hd = [n[0] + Math.sin(lean + p.head) * (R + 3), n[1] - Math.cos(lean + p.head) * (R + 1)];
@@ -89,7 +99,7 @@ function person(o, t) {
   g.save(); g.translate(...hd); g.rotate((lean * .4 + p.head)); g.scale(hs, hs);
   if (C.scarf) { g.fillStyle = C.scarf; g.strokeStyle = C.rim; g.lineWidth = 2.6; g.beginPath(); g.moveTo(-30, 4); g.bezierCurveTo(-36, -38, 30, -44, 31, -4); g.bezierCurveTo(32, 18, 22, 28, 20, 44); g.quadraticCurveTo(-4, 56, -26, 42); g.quadraticCurveTo(-24, 24, -30, 4); g.fill(); g.stroke(); g.fillStyle = C.skin; g.beginPath(); g.ellipse(6, -1, 22.5, 24, 0, 0, TAU); g.fill(); g.stroke(); }
   else { g.fillStyle = C.rim; g.beginPath(); g.arc(0, 0, HR + 2.4, 0, TAU); g.fill(); g.fillStyle = C.skin; g.beginPath(); g.arc(0, 0, HR, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,255,.16)'; g.beginPath(); g.arc(-7, -9, 11, 0, TAU); g.fill(); }
-  g._skin = C.skin; drawFace(o.mood || 'neutral', t + (o.x > 0 ? .7 : 0), o.lx ?? .5, o.ly ?? 0, o.tears || 0); g.restore();
+  g._skin = C.skin; drawFace(o.mood || 'neutral', NOW + (o.x > 0 ? .7 : 0), o.lx ?? .5, o.ly ?? 0, o.tears || 0); g.restore();
   if (o.prop) { g.save(); g.translate(...A[2]); o.prop(); g.restore(); }
   out(A, 11.5, C.arm, C.rim); if (o.propTop) { g.save(); g.translate(...A[2]); o.propTop(); g.restore(); }
   g.restore();
@@ -155,7 +165,7 @@ function topScene(t, A) {
   kid.pose = track(t, { ...base, aF: [.7, 1.5] }, [[2.35, .25, { ...base, aF: [.5, 1.2], aB: [.3, .8] }], [2.8, .3, { ...base, lean: .1, head: -.2, aF: [.5, 2.1], aB: [.4, 2.1] }], [4.9, .4, { ...base, lean: .12, head: .3, aF: [.5, 1.5], aB: [.4, 1.5] }], [6.7, .5, base], [10.6, .4, { ...base, head: -.12, aF: [.9, .7], aB: [.3, .9] }], [12.7, .4, { ...base, head: .26, aF: [.15, .3], aB: [.05, .3] }], [15.6, .5, base], [21.6, .4, { ...base, head: .25, aF: [.3, .5] }], [25.2, .75, { ...SIT, lean: .34, head: .3, aF: [.4, .95], aB: [.35, 1] }]]);
   kid.lockF = t < 2.4; if (t < 2.05) kid.prop = cone(1); else if (t < 5) kid.prop = cone(0);
   kid.mood = last(t, 'smile', [[2.05, 'shock'], [2.8, 'cry'], [4.7, 'gulp'], [6.6, 'sad'], [10.7, 'sad'], [12.7, 'gulp'], [14.6, 'sad'], [18.3, 'tired']]);
-  kid.tears = last(t, 0, [[2.9, 2], [4.8, 0], [10.7, 1], [13, 0], [28.2, 1]]); kid.lx = .4; kid.ly = last(t, 0, [[2.05, .9], [10.6, -.7], [12.7, .8], [15.6, .4], [21.6, .7], [28.4, -.2], [31, .7]]);
+  kid.tears = last(t, 0, [[2.9, 2], [4.8, 0], [6.55, 1], [7.4, 0], [10.7, 1], [13, 0], [14.7, 1], [16, 0], [28.2, 1]]); kid.lx = .4; kid.ly = last(t, 0, [[2.05, .9], [10.6, -.7], [12.7, .8], [15.6, .4], [21.6, .7], [28.4, -.2], [31, .7]]);
   A.Tmom = person(mom, t); A.Tkid = person(kid, t);
   scoop(t, 60 + 38, -78, 2.05);
   ST.forEach(([a, b, d], i) => { if (t < a || t > d + .05) return; const K = A.Tkid, k = prog(t, a, .5), m = soft(clamp((t - b - .1) / (d - b - .1))), st = prog(t, b - .15, .3); const hx = K.chest[0] + 40 * s * Math.sign(kid.f), hy = K.chest[1] - 10; const x = lerp(lerp(K.chest[0], hx, k), K.bag[0], m), y = lerp(lerp(K.chest[1], hy, k), K.bag[1] - 20, m) - Math.sin(m * Math.PI) * 110; const r = [9, 13, 17][i]; drop(x, y, r * k, 1 - st); if (st > 0) { g.save(); g.globalAlpha = st; g.translate(x, y); g.rotate(m * 4); rock(r * 1.1, i * 5 + 2); g.restore(); } if (st > 0 && st < 1) for (let j = 0; j < 6; j++) { g.fillStyle = `rgba(190,205,240,${1 - st})`; g.beginPath(); g.arc(x + Math.cos(j) * 26 * st, y + Math.sin(j * 1.9) * 26 * st, 3, 0, TAU); g.fill(); } });
@@ -167,7 +177,7 @@ function botScene(t, A) {
   const hug = prog(t, 7, .5) * (1 - prog(t, 8.2, .4));
   const mom = { x: B.mom(t), s: 1, look: 'bMom', ...gait('B', 'mom', t, 1), f: flip(t, [[3.6, -1], [8.4, 1], [11, -1], [17.5, 1], [22.9, -1], [26.4, 1]]) };
   const LISTEN = { ...KNEEL, lean: .3, aF: [.95, .35], aB: [.8, .5] };
-  mom.pose = track(t, STAND, [[4.2, .6, { ...KNEEL, aF: [1.2, .35], aB: [1.05, .4] }], [7, .4, { ...KNEEL, lean: .3, aF: [1.15, .75], aB: [1, .9] }], [8.2, .4, STAND], [11.3, .4, { ...STAND, lean: .1, head: .15 }], [13, .6, { ...LISTEN, hip: 70 }], [17.1, .5, STAND], [23.1, .4, { ...STAND, lean: .06, head: .05, aF: [.5, .5] }], [26.1, .8, { ...SIT, lean: .02, head: .02, aF: [.6, .5], aB: [-.95, -.35] }]]);
+  mom.pose = track(t, STAND, [[4.2, .6, { ...KNEEL, aF: [1.2, .35], aB: [1.05, .4] }], [7, .4, { ...KNEEL, lean: .3, aF: [.62, 1], aB: [.5, 1.1] }], [8.2, .4, STAND], [11.3, .4, { ...STAND, lean: .1, head: .15 }], [13, .6, { ...LISTEN, hip: 70 }], [17.1, .5, STAND], [23.1, .4, { ...STAND, lean: .06, head: .05, aF: [.5, .5] }], [26.1, .8, { ...SIT, lean: .02, head: .02, aF: [.6, .5], aB: [-.95, -.35] }]]);
   mom.mood = last(t, 'smile', [[2.7, 'worry'], [5.4, 'talk'], [7.1, 'happy'], [8.4, 'smile'], [11.2, 'worry'], [14.1, 'talk'], [15.9, 'smile'], [16.4, 'happy'], [17.6, 'smile'], [25.2, 'talk'], [26.8, 'smile'], [31.4, 'happy']]);
   mom.lx = last(t, .7, [[26.2, -.8]]); mom.ly = last(t, .1, [[3.7, .7], [8.4, .1], [11.1, .6], [13.4, .1]]);
   const kid = { x: B.kid(t), s, hs, look: 'bKid', bag: .0001, ...gait('B', 'kid', t, s), f: 1 };
@@ -175,47 +185,71 @@ function botScene(t, A) {
   kid.pose = track(t, { ...base, aF: [.7, 1.5] }, [[2.35, .25, { ...base, aF: [.5, 1.2], aB: [.3, .8] }], [2.8, .3, { ...base, lean: .1, head: -.2, aF: [.5, 2.1], aB: [.4, 2.1] }], [5.8, .4, { ...base, head: -.1 }], [7, .35, { ...base, lean: .2, aF: [1.6, .3], aB: [1.4, .3], head: 0 }], [8.3, .4, base], [10.6, .4, { ...base, head: -.12, aF: [.9, .7], aB: [.3, .9] }], [15.8, .4, { ...base, aF: [1.1, .9], aB: [.6, 1] }], [17.2, .4, base], [23.2, .3, { ...base, aF: [.9, .8] }], [26.1, .8, { ...SIT, lean: .06, head: -.02 }], [28.1, .5, { ...SIT, lean: .04, head: -.12, aF: [1.1, .8] }], [31, .7, { ...SIT, lean: .14, head: .16 }]]);
   if (t > 26.7 && t < 28 || t > 15.9 && t < 17) kid.pose.aF = [kid.pose.aF[0] + Math.sin(t * 7) * .18, kid.pose.aF[1] + Math.sin(t * 9) * .2];
   kid.lockF = t < 2.4; if (t < 2.05) kid.prop = cone(1); else if (t < 6) kid.prop = cone(0);
-  kid.mood = last(t, 'smile', [[2.05, 'shock'], [2.8, 'cry'], [6.2, 'sad'], [7.4, 'happy'], [8.5, 'smile'], [10.7, 'sad'], [15.8, 'talk'], [16.8, 'happy'], [17.8, 'smile'], [23.4, 'worry'], [26.6, 'talk'], [28, 'smile'], [31, 'happy']]);
+  kid.mood = last(t, 'smile', [[2.05, 'shock'], [2.8, 'cry'], [6.2, 'sad'], [7.4, 'happy'], [8.5, 'smile'], [10.7, 'sad'], [15.8, 'talk'], [16.3, 'happy'], [17.8, 'smile'], [23.4, 'worry'], [26.6, 'talk'], [28, 'smile'], [31, 'happy']]);
   kid.tears = last(t, 0, [[2.9, 2], [6.2, 1], [7.4, 0], [10.7, 1], [15.8, 0]]); kid.lx = .5; kid.ly = last(t, 0, [[2.05, .9], [3, 0], [6, -.6], [8.4, 0], [10.6, -.7], [13.5, -.1], [17.5, 0], [23.2, -.2], [28, -.7]]);
   if (t > 25.9) { A.Bmom = person(mom, t); A.Bkid = person(kid, t); } else { A.Bkid = person(kid, t); A.Bmom = person(mom, t); }
   scoop(t, 60 + 38, -78, 2.05);
   // each heard feeling: blue drop -> golden heart that keeps them company, finally rising to the sky
   LI.forEach(([a, b, d], i) => { if (t < a) return; const K = A.Bkid, k = prog(t, a, .4), st = prog(t, b - .1, .35), m = soft(clamp((t - b) / (d - b))), up = prog(t, 29.6 + i * .35, 2.4);
     const ox = K.head[0] - [8, 58, 100][i] * lerp(.75, 1, s) + Math.sin(t * 1.3 + i * 2) * 9, oy = K.head[1] - [40, 22, 52][i] + Math.sin(t * 1.9 + i) * 7;
-    let x = lerp(K.chest[0] + 12, ox, m), y = lerp(K.chest[1] - 4, oy, m); x = lerp(x, 1362 + (i - 1) * 92, up); y = lerp(y, -292 - (i === 1 ? 26 : 0), up);
+    let x = lerp(K.chest[0] + 34 * s, ox, m), y = lerp(K.chest[1] + 14 * s, oy, m); x = lerp(x, 1362 + (i - 1) * 92, up); y = lerp(y, -292 - (i === 1 ? 26 : 0), up);
     const r = 8.5 * k * (1 + .25 * up); if (st < 1) drop(x, y, r * 1.1, 1 - st); if (st > 0) light(x, y, r, st, t); if (st > 0 && t < b + .8) { const q = clamp((t - b) / .8); g.strokeStyle = `rgba(255,220,140,${.8 * (1 - q)})`; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 10 + 46 * q, 0, TAU); g.stroke(); } });
 }
 
 // ---------- panels ----------
 const PT = { y0: 0, G: G1, moonY: 178, cam: t => track(t, -90, [[0, 2.2, 130], [7, 3.3, 735], [15.6, 3.8, 1384], [25.8, 2.2, 1322]]), z: t => track(t, 1.12, [[0, 1.5, 1], [2.3, 1.2, 1.16], [6.8, 1, 1], [10.6, 1.4, 1.13], [15.4, 1.2, 1], [19.4, 1, 1.08], [25.9, 3, 1.75], [31, 4, 2]]) };
 const PB = { y0: MID, G: G2, moonY: 712, cam: t => track(t, -90, [[0, 2.2, 130], [8.4, 2.5, 715], [17.6, 3.2, 1378], [25.8, 1.2, 1364]]), z: t => track(t, 1.1, [[0, 1.5, 1], [4.4, 1.2, 1.18], [8.2, 1, 1], [13, 1.2, 1.14], [17, 1, 1], [26, 2, 1.12], [29.4, 2.6, .98]]) };
-function bubble(b, t, A, P, cam, z) {
-  if (t < b.a || t > b.b + .15) return; const an = A[b.who], sx = W / 2 + (an.head[0] - cam) * z, sy = P.G + an.head[1] * z - 12, k = t < b.b ? 1 + Math.pow(2, -9 * clamp((t - b.a) / .4)) * -Math.cos((t - b.a) * 17) : 1 - (t - b.b) / .15;
-  g.save(); g.font = '600 25px Poppins'; const w = g.measureText(b.txt).width + 34, h = 48, x = clamp(sx + (b.dx || 0), w / 2 + 22, W - w / 2 - 22), y = Math.max(P.y0 + (P.y0 ? 34 : 150), sy - h / 2 - 8);
+function bubble(b, t, A, P, V) {
+  if (t < b.a || t > b.b + .15) return; const an = A[b.who], [sx, sy0] = V(an.head), sy = sy0 - 12, k = t < b.b ? 1 + Math.pow(2, -9 * clamp((t - b.a) / .4)) * -Math.cos((t - b.a) * 17) : 1 - (t - b.b) / .15;
+  g.save(); g.font = '600 25px Poppins'; const w = g.measureText(b.txt).width + 34, h = 48, x = clamp(sx + (b.dx || 0), w / 2 + 22, W - w / 2 - 22), y = Math.max(P.y0 + (P.y0 ? 40 : 150), sy - h / 2 - 8);
   g.translate(sx, sy); g.scale(k, k); g.translate(-sx, -sy); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 14; g.fillStyle = '#f5f8ff'; g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, 12); g.fill(); g.shadowBlur = 0; g.beginPath(); g.moveTo(sx - 10, y + h / 2 - 2); g.lineTo(sx, y + h / 2 + 13); g.lineTo(sx + 10, y + h / 2 - 2); g.fill();
   g.fillStyle = P === PT ? '#39435f' : '#1d5be0'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(b.txt, x, y + 2); g.restore();
 }
-function panel(P, scene, t, blur) {
-  const cam = P.cam(t), z = P.z(t), A = {}; g.save(); g.beginPath(); g.rect(0, P.y0, W, P === PT ? MID : H - MID); g.clip();
-  const hit = P === PT ? ST.reduce((v, q) => v + (t > q[2] ? Math.exp(-(t - q[2]) * 9) : 0), 0) + (t > 25.75 ? Math.exp(-(t - 25.75) * 8) : 0) : 0; g.translate(0, Math.sin(t * 90) * 5 * hit);
-  sky(P, t, cam, z);
-  if (P === PB) { const w = prog(t, 7.6, 1) * .05 + prog(t, 28, 3) * .1; const gr = g.createRadialGradient(W / 2, G2 - 120, 30, W / 2, G2 - 120, 420); gr.addColorStop(0, `rgba(255,190,100,${w * 1.6})`); gr.addColorStop(1, 'rgba(255,190,100,0)'); g.fillStyle = gr; g.fillRect(0, MID, W, 420); }
-  g.save(); g.translate(W / 2, P.G); g.scale(z, z); g.translate(-cam, 0); ground(P, cam - W / 2 / z, cam + W / 2 / z);
-  const mood = P === PT ? prog(t, 5.8, 1) * .1 + prog(t, 14, 1) * .1 + prog(t, 24.6, 2) * .12 : 0;
+// what each close-up frames: centre in world units and head radius on screen
+const mid = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+const headC = q => [q.head[0], q.head[1] + 34 * q.s];
+const FOCUS = {
+  T: [A => [headC(A.Tkid), 92], A => [headC(A.Tkid), 96], A => [headC(A.Tkid), 96], A => [headC(A.Tkid), 100]],
+  B: [A => [headC(A.Bkid), 92], A => [mid(headC(A.Bkid), headC(A.Bmom), .42), 68], A => [mid(headC(A.Bkid), headC(A.Bmom), .46), 82], A => [mid(headC(A.Bkid), headC(A.Bmom), .4), 84]],
+};
+function panel(P, scene, now) {
+  const top = P === PT, t = warp(top ? WARP_T : WARP_B, now), cam = P.cam(t), z0 = P.z(t); let A = {};
+  g.save(); g.beginPath(); g.rect(0, P.y0, W, top ? MID : H - MID); g.clip();
+  const hit = top ? ST.reduce((v, q) => v + (t > q[2] ? Math.exp(-(t - q[2]) * 9) : 0), 0) + (t > 25.75 ? Math.exp(-(t - 25.75) * 8) : 0) : 0; g.translate(0, Math.sin(now * 90) * 5 * hit);
+  // camera: wide framing, pushed in to a face during a close-up
+  let k = 0, z = z0, ox = W / 2 - cam * z0, oy = P.G; const n = CLOSE.findIndex(q => now > q[0] && now < q[3]);
+  if (n >= 0) {
+    const q = CLOSE[n]; k = Math.min(prog(now, q[0], q[1] - q[0]), 1 - prog(now, q[2], q[3] - q[2]));
+    g.save(); g.beginPath(); g.rect(0, 0, 0, 0); g.clip(); scene(t, A); g.restore();          // dry run, only to find the heads
+    const [F, R] = FOCUS[top ? 'T' : 'B'][n](A), hr = HR * size(t, top ? GROW.T : GROW.B).reduce((a, b) => a * b), z1 = R / hr * (1 + .05 * clamp((now - q[1]) / (q[2] - q[1])));
+    z = z0 * Math.pow(z1 / z0, k); const px = lerp(W / 2 + (F[0] - cam) * z0, W / 2, k), py = lerp(P.G + F[1] * z0, top ? 345 : 805, k); ox = px - F[0] * z; oy = py - F[1] * z; A = {};
+  }
+  const V = p => [ox + p[0] * z, oy + p[1] * z];
+  // background drifts less than the figures and falls out of focus
+  g.save(); if (k > 0) { const m = 1 + .45 * k, sh = (oy - P.G) * .3; g.translate(W / 2, P.G + sh); g.scale(m, m); g.translate(-W / 2, -P.G); }
+  if (k > .05) { const back = g; g = soft1.getContext('2d'); g.setTransform(.5, 0, 0, .5, 0, 0); g.clearRect(0, 0, W, H); sky(P, t, cam, z); g = back; const q = soft2.getContext('2d'); q.clearRect(0, 0, W, H); q.filter = `blur(${2.4 * k}px)`; q.drawImage(soft1, 0, 0); q.filter = 'none'; g.drawImage(soft2, 0, (P.y0 + 6) / 2, W / 2, (P.G + 30 - P.y0) / 2, 0, P.y0 + 6, W, P.G + 30 - P.y0); }
+  else sky(P, t, cam, z); if (k > 0) { g.fillStyle = '#0a1230'; g.fillRect(-20, P.G - 4, W + 40, 900); g.fillStyle = `rgba(7,11,32,${k})`; g.fillRect(-20, P.G - 1200, W + 40, 1200 - (P.G - P.y0)); }
+  g.restore();
+  if (!top) { const w = prog(t, 7.6, 1) * .05 + prog(t, 28, 3) * .1 + k * (n > 0 ? .16 : 0), cy = k ? lerp(G2 - 120, 800, k) : G2 - 120; const gr = g.createRadialGradient(W / 2, cy, 30, W / 2, cy, 420); gr.addColorStop(0, `rgba(255,190,100,${w * 1.6})`); gr.addColorStop(1, 'rgba(255,190,100,0)'); g.fillStyle = gr; g.fillRect(0, MID, W, 680); }
+  g.save(); g.translate(ox, oy); g.scale(z, z); ground(P, -ox / z, (W - ox) / z);
+  const mood = top ? prog(t, 5.8, 1) * .1 + prog(t, 14, 1) * .1 + prog(t, 24.6, 2) * .12 : 0;
   scene(t, A); g.restore();
-  if (P === PT) { g.fillStyle = `rgba(4,6,18,${mood})`; g.fillRect(0, 0, W, MID); const rn = prog(t, 24.8, 2.5); if (rn > 0) { g.strokeStyle = `rgba(150,180,240,${.34 * rn})`; g.lineWidth = 1.6; for (let i = 0; i < 90; i++) { const y = ((rnd(i) * 700 + t * (620 + rnd(i + 4) * 260)) % 700) - 40, x = ((rnd(i + 20) * 820 - t * 60) % 820 + 820) % 820 - 40; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 3, y + 20); g.stroke(); } } }
-  bubbles.filter(b => b.who[0] === (P === PT ? 'T' : 'B')).forEach(b => bubble(b, t, A, P, cam, z));
+  if (top) { g.fillStyle = `rgba(4,6,18,${mood * (1 - .6 * k)})`; g.fillRect(0, 0, W, MID); const rn = prog(t, 24.8, 2.5); if (rn > 0) { g.strokeStyle = `rgba(150,180,240,${.34 * rn})`; g.lineWidth = 1.6 + k; for (let i = 0; i < 90; i++) { const y = ((rnd(i) * 700 + now * (620 + rnd(i + 4) * 260)) % 700) - 40, x = ((rnd(i + 20) * 820 - now * 60) % 820 + 820) % 820 - 40; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 3, y + 20 + 14 * k); g.stroke(); } } }
+  if (k > 0) { // soft vignette pulls the eye to the face; darker floor keeps the handle readable
+    const cy = top ? 345 : 805, v = g.createRadialGradient(W / 2, cy, 170, W / 2, cy, 470); v.addColorStop(0, 'rgba(3,5,18,0)'); v.addColorStop(1, `rgba(3,5,18,${.62 * k})`); g.fillStyle = v; g.fillRect(0, P.y0, W, 700);
+    if (!top) { const b = g.createLinearGradient(0, 930, 0, 1010); b.addColorStop(0, 'rgba(6,9,26,0)'); b.addColorStop(1, `rgba(6,9,26,${.94 * k})`); g.fillStyle = b; g.fillRect(0, 930, W, 350); }
+  }
+  bubbles.filter(b => b.who[0] === (top ? 'T' : 'B')).forEach(b => bubble(b, t, A, P, V));
   g.restore();
 }
 function ctext(s, y, size, col, a, wt = 800, max = 650) { if (a <= 0) return; g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `${wt} ${size}px Poppins`; const w = g.measureText(s).width; if (w > max) g.font = `${wt} ${size * max / w}px Poppins`; g.fillStyle = col; g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 12; g.fillText(s, W / 2, y); g.restore(); }
-const keep = document.createElement('canvas'); keep.width = c.width; keep.height = c.height;
 window.TOTAL = TOTAL;
 window.render = function (t) {
   g.setTransform(1.5, 0, 0, 1.5, 0, 0); g.clearRect(0, 0, W, H); g.filter = 'none';
-  panel(PT, topScene, t); panel(PB, botScene, t);
+  NOW = t; panel(PT, topScene, t); panel(PB, botScene, t);
   let gr = g.createLinearGradient(0, MID - 26, 0, MID + 26); gr.addColorStop(0, 'rgba(3,5,16,0)'); gr.addColorStop(.5, 'rgba(3,5,16,.95)'); gr.addColorStop(1, 'rgba(3,5,16,0)'); g.fillStyle = gr; g.fillRect(0, MID - 26, W, 52);
   const e = prog(t, END, .8);
-  if (e > 0) { const k2 = keep.getContext('2d'); k2.clearRect(0, 0, keep.width, keep.height); k2.drawImage(c, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = `blur(${11 * e}px)`; g.drawImage(keep, 0, 0); g.restore(); g.filter = 'none'; g.fillStyle = `rgba(5,8,24,${.5 * e})`; g.fillRect(0, 0, W, H); }
+  if (e > 0) { const q1 = soft1.getContext('2d'), q2 = soft2.getContext('2d'); q1.setTransform(1, 0, 0, 1, 0, 0); q1.clearRect(0, 0, W, H); q1.drawImage(c, 0, 0, W / 2, H / 2); q2.clearRect(0, 0, W, H); q2.filter = `blur(${3.7 * e}px)`; q2.drawImage(soft1, 0, 0); q2.filter = 'none'; g.save(); g.globalAlpha = clamp(e * 4); g.drawImage(soft2, 0, 0, W, H); g.restore(); g.fillStyle = `rgba(5,8,24,${.5 * e})`; g.fillRect(0, 0, W, H); }
   const on = (a) => clamp((t - a) / .45);
   ctext(TXT.endTop[0], 330, 36, '#fff', on(END + .5)); ctext(TXT.endTop[1], 378, 36, '#9aa6c8', on(END + 1.3));
   ctext(TXT.endBot[0], 700, 36, '#fff', on(END + 2.2)); ctext(TXT.endBot[1], 748, 36, '#5b9bff', on(END + 3));

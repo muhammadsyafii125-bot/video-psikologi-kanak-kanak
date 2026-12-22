@@ -2,7 +2,17 @@
 
 1. Baca `log.md`; pilih topik **pertama yang belum dibuat** dalam `topics.md`.
 2. Cari 1–3 kajian sebenar untuk topik itu (carian kajian akademik). Catat penulis, tahun, jurnal dan dapatan yang betul. Jangan reka rujukan; jika tiada bukti kukuh, guna ayat umum tanpa angka.
-3. Gaya lalai ialah **`split/`** (skrin dibahagi dua, satu metafora visual + 3 close-up, 14–18 saat, berulang). Salin `split/` ke folder baharu `episodes/NN-slug/` (main.js + audio.py + index.html, dan tukar laluan dalam index.html kepada `../../fonts/`). Kemudian:
+3. Gaya lalai ialah **perjalanan** (`episodes/04-dengar-abaikan/`). Salin folder itu ke `episodes/NN-slug/` dan tulis cerita baharu:
+   - Dua kehidupan selari melalui papan umur (3 peringkat). Atas (kelabu): cara salah. Bawah (biru): cara betul. Peristiwa yang sama berlaku pada kedua-dua anak, hanya respons ibu/ayah berbeza.
+   - Satu simbol yang bertambah pada setiap peringkat (episod 04: batu dalam beg lawan cahaya). **Reka simbol, peristiwa dan dialog baharu untuk setiap topik**; jangan ulang batu/cahaya.
+   - Dialog dalam buih, maksimum 5 perkataan setiap satu; elak buih atas dan bawah yang berlainan muncul serentak.
+   - **Close-up reaksi serentak (wajib):** 4 kali, kedua-dua panel zum ke muka pada saat yang sama. Tetapkan dalam `CLOSE` (masa) dan `FOCUS` (muka siapa). `WARP_T` / `WARP_B` menyelaraskan masa cerita setiap panel dan memperlahankannya semasa close-up. Muka tidak boleh dilindungi tangan, buih atau objek.
+   - Penutup: skrin kabur, 2 ayat atas + 2 ayat bawah, kemudian kesan + rujukan. Beza jelas antara dapatan kajian dan jalan cerita.
+   - `audio.py` membaca `WARP_*` dan `CLOSE` daripada main.js; tukar masa peristiwa supaya sepadan. Panjang 40–50 saat.
+   - Jangan guna `g.filter` pada lukisan terus (sangat perlahan); kaburkan salinan kecil seperti dalam `panel()`.
+   - Render selari: `node render.js <projek> full tmp/v1.mp4 1/4` hingga `4/4`, kemudian cantum dengan ffmpeg concat.
+
+   **Gaya pilihan `split/`** (hanya jika pengguna minta) (skrin dibahagi dua, satu metafora visual + 3 close-up, 14–18 saat, berulang). Salin `split/` ke folder baharu `episodes/NN-slug/` (main.js + audio.py + index.html, dan tukar laluan dalam index.html kepada `../../fonts/`). Kemudian:
    - Tukar `CONFIG`: label atas = cara salah ("JANGAN ...", 2 perkataan), label bawah = cara betul (2 perkataan), `note` = satu ayat kesan, `ref` = rujukan (penulis, tahun, jurnal).
    - Reka satu metafora yang terus difahami tanpa kata-kata. Atas: ibu/ayah (kelabu) buat cara salah dan "hati" (atau objek simbol) lari. Bawah: ibu/ayah (kepala biru) buat cara betul dan anak (kepala kuning) datang, hati berkumpul. Gerakan atas berulang dengan lancar.
    - **Close-up wajib (3 babak)**, dilukis semula khusus untuk topik itu (jangan guna semula rotan jika topik bukan tentang rotan):
