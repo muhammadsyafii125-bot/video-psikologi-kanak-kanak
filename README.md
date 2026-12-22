@@ -6,6 +6,7 @@ Animasi TikTok (1080x1920) tentang psikologi kanak-kanak dan keibubapaan, dihasi
 | Folder | Gaya | Contoh |
 |---|---|---|
 | `split/` (**lalai**) | Skrin dibahagi dua: atas cara salah, bawah cara betul; satu metafora + 3 close-up, 16 s berulang | Jangan Paksa vs Tarik Hati |
+| `episodes/04-dengar-abaikan/` (gaya **perjalanan**) | Dua kehidupan selari melalui papan umur 5, 10, 15; buih dialog, zum kamera, ayat penutup + rujukan; bunyi tapak kaki, cengkerik, hujan | Dengar vs Abaikan (43 s) |
 | `stickman/` | Stickman dalam rumah keratan rentas, malam hujan; konsep jadi watak (SABAR vs MARAH) | Sabar vs Marah (42.5 s) |
 | `chibi/` | Watak chibi 3D, ruang tamu sinematik (debu emas, cahaya biru) | Rotan vs Bimbingan (44 s) |
 

@@ -7,3 +7,4 @@
 | 2026-12-22 | 02b | Jangan Paksa vs Tarik Hati | split |
 | 2026-12-22 | 02b | Jangan Paksa vs Tarik Hati (versi close-up) | split |
 | 2026-12-22 | 03 | Jangan Label vs Puji Usaha (Pandai vs Usaha) | split |
+| 2026-12-22 | 04 | Dengar vs Abaikan | perjalanan (episodes/04-dengar-abaikan) |

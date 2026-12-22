@@ -1,5 +1,5 @@
 // usage: node render.js <project> preview <outdir> [t1,t2,...]
-//        node render.js <project> full <out.mp4>
+//        node render.js <project> full <out.mp4> [part/of]   (e.g. 1/3 renders the first third, to run parts in parallel)
 // <project> is a folder in this repo with index.html + main.js (e.g. stickman, chibi)
 const { chromium } = require('playwright'); const { spawn } = require('child_process');
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -28,7 +28,8 @@ srv.listen(0, async () => {
     const fps = 30, T = await p.evaluate(() => TOTAL);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '' + fps, '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=1080:1920:flags=lanczos', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '19', '-preset', 'medium', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const t0 = Date.now();
-    for (let i = 0; i < T * fps; i++) {
+    const n = Math.round(T * fps), [part, of] = (list || '1/1').split('/').map(Number);
+    for (let i = Math.round(n * (part - 1) / of); i < Math.round(n * part / of); i++) {
       await p.evaluate(t => render(t), i / fps); const buf = await el.screenshot({ type: 'jpeg', quality: 93 });
       if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
       if (i % 150 === 0) console.log('frame', i, ((Date.now() - t0) / 1000).toFixed(0) + 's');
