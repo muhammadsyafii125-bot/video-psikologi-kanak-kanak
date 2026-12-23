@@ -23,5 +23,5 @@
    - Muzik: `python3 split/audio.py out.wav <durasi> <masa_momen_bahagia> <masa_gerakan_pantas> <mula_babak_takut> <tamat_babak_takut>` (contoh: `16 9.9 3.63 4.7 7.5`). Tiga nilai terakhir menambah bunyi tegang, desiran dan degupan jantung; tinggalkan jika tak sesuai.
    - Gaya `stickman/` (rumah, babak panjang) dan `chibi/` hanya digunakan jika pengguna minta.
 4. Render pratonton, semak frame (teks tidak terpotong, watak jelas), betulkan, kemudian render penuh + audio.
-5. Hasilkan thumbnail (tajuk utama sahaja) dan cadangan caption + hashtag.
+5. Hasilkan thumbnail (tajuk utama sahaja): `node tools/thumbnail_journey.js <projek> <saat close-up> out/thumb.png "ATAS" "BAWAH"` dan cadangan caption + hashtag.
 6. Hantar video, thumbnail dan caption kepada pengguna. Tambah satu baris ke `log.md` dan commit + push kod episod (bukan fail mp4).
