@@ -5,7 +5,7 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 01 Rotan vs Bimbingan (chibi)
 - [x] 02 Sabar vs Marah (stickman)
 - [x] 02b Jangan Paksa vs Tarik Hati (split, contoh gaya baharu)
-- [x] 03 Pujian Usaha vs Pujian Pandai (growth mindset)
+- [x] 03 Pujian Usaha vs Pujian Pandai (growth mindset) (03b: dibuat semula dalam gaya perjalanan)
 - [x] 04 Dengar vs Abaikan (validasi emosi anak)
 - [x] 05 Skrin vs Main Bersama (masa skrin kanak-kanak kecil)
 - [x] 06 Ugut vs Pilihan (memberi pilihan terhad kepada anak)
