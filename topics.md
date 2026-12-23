@@ -8,7 +8,7 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 03 Pujian Usaha vs Pujian Pandai (growth mindset)
 - [x] 04 Dengar vs Abaikan (validasi emosi anak)
 - [x] 05 Skrin vs Main Bersama (masa skrin kanak-kanak kecil)
-- [ ] 06 Ugut vs Pilihan (memberi pilihan terhad kepada anak)
+- [x] 06 Ugut vs Pilihan (memberi pilihan terhad kepada anak)
 - [ ] 07 Bandingkan vs Hargai (membandingkan anak dengan adik-beradik)
 - [ ] 08 Malu vs Bimbing (memalukan anak di depan orang)
 - [ ] 09 Rutin vs Huru-hara (rutin tidur & pagi)

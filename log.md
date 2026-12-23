@@ -9,3 +9,4 @@
 | 2026-12-22 | 03 | Jangan Label vs Puji Usaha (Pandai vs Usaha) | split |
 | 2026-12-22 | 04 | Dengar vs Abaikan | perjalanan (episodes/04-dengar-abaikan) |
 | 2026-12-23 | 05 | Skrin vs Main Bersama | perjalanan (episodes/05-skrin-main; simbol: skrin jadi dinding / rumah blok) |
+| 2026-12-23 | 06 | Ugut vs Pilihan | perjalanan (simbol: bayang yang membesar / sayap; kod episod belum masuk repo) |
