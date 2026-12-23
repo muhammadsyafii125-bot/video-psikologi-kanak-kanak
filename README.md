@@ -24,6 +24,6 @@ Thumbnail: `node tools/grab_frames.js <project> tmp/ <t1,t2>` kemudian `node too
 ## Peraturan kandungan
 - Setiap fakta mesti ada rujukan kajian sebenar (disemak melalui carian kajian), tiada rujukan rekaan.
 - Teks: kad gelap pada y≈300 (bawah tab TikTok), kesan + rujukan dalam kotak emas di bawahnya; jauhi 25% bawah skrin.
-- Hidupkan label "AI-generated content" bila pos ke TikTok.
+- Label "AI-generated content" ditutup (pilihan pengguna; gaya kartun). Hidupkan jika video guna imej, muka atau suara AI yang realistik.
 
 Lihat `DAILY.md` untuk aliran kerja video harian dan `topics.md` untuk bank topik.

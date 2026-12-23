@@ -24,5 +24,5 @@
    - Gaya `stickman/` (rumah, babak panjang) dan `chibi/` hanya digunakan jika pengguna minta.
 4. Render pratonton, semak frame (teks tidak terpotong, watak jelas), betulkan, kemudian render penuh + audio.
 5. Hasilkan thumbnail (tajuk utama sahaja): `node tools/thumbnail_journey.js <projek> <saat close-up> out/thumb.png "ATAS" "BAWAH"` dan cadangan caption + hashtag.
-6. Semak mp4 akhir (saiz, durasi, audio, ejaan, rujukan), kemudian jadualkan pos awam ke TikTok @knownow661 melalui **Zernio** pada 12:00 tengah hari atau 7:00 malam MYT, dengan label AI dihidupkan. Satu pos bagi setiap episod; semak senarai pos dahulu. Jika semakan gagal atau Zernio tiada, jangan pos.
+6. Semak mp4 akhir (saiz, durasi, audio, ejaan, rujukan), kemudian jadualkan pos awam ke TikTok @knownow661 melalui **Zernio** pada 12:00 tengah hari atau 7:00 malam MYT, dengan label AI ditutup (pilihan pengguna). Satu pos bagi setiap episod; semak senarai pos dahulu. Jika semakan gagal atau Zernio tiada, jangan pos.
 7. Hantar video, thumbnail, caption dan status pos kepada pengguna. Tambah satu baris ke `log.md` dan commit + push kod episod (bukan fail mp4).
