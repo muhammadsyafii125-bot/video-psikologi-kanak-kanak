@@ -13,3 +13,4 @@
 | 2026-12-24 | 03b | Pandai vs Usaha (dibuat semula) | perjalanan (episodes/03b-pandai-usaha; simbol: mahkota kaca pecah / pokok disiram) |
 | 2026-12-24 | 07 | Bandingkan vs Hargai | perjalanan (episodes/07-banding-hargai; simbol: patung emas "ABANG" yang makin tinggi / wau yang makin tinggi) |
 | 2026-12-24 | 08 | Malu vs Bimbing | perjalanan (episodes/08-malu-bimbing; simbol: mata yang memerhati makin banyak / rama-rama yang makin banyak) |
+| 2026-12-25 | 09 | Rutin vs Huru-hara | perjalanan (episodes/09-rutin-huruhara; simbol: benang kusut yang makin besar / benang dirajut jadi skarf dan selimut) |
