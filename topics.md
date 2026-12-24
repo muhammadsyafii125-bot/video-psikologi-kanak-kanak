@@ -9,7 +9,7 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 04 Dengar vs Abaikan (validasi emosi anak)
 - [x] 05 Skrin vs Main Bersama (masa skrin kanak-kanak kecil)
 - [x] 06 Ugut vs Pilihan (memberi pilihan terhad kepada anak)
-- [ ] 07 Bandingkan vs Hargai (membandingkan anak dengan adik-beradik)
+- [x] 07 Bandingkan vs Hargai (membandingkan anak dengan adik-beradik)
 - [ ] 08 Malu vs Bimbing (memalukan anak di depan orang)
 - [ ] 09 Rutin vs Huru-hara (rutin tidur & pagi)
 - [ ] 10 Rasuah vs Ganjaran (hadiah untuk tingkah laku)
