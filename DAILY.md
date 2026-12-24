@@ -1,4 +1,4 @@
-# Aliran kerja video harian (dua kali sehari, siap sekitar 12:00 tengah hari dan 7:00 malam MYT)
+# Aliran kerja video harian (tiga kali sehari, dipos 8:00 pagi, 12:00 tengah hari dan 8:00 malam MYT)
 
 1. Baca `log.md`; pilih topik **pertama yang belum dibuat** dalam `topics.md`.
 2. Cari 1–3 kajian sebenar untuk topik itu (carian kajian akademik). Catat penulis, tahun, jurnal dan dapatan yang betul. Jangan reka rujukan; jika tiada bukti kukuh, guna ayat umum tanpa angka.
@@ -24,5 +24,5 @@
    - Gaya `stickman/` (rumah, babak panjang) dan `chibi/` hanya digunakan jika pengguna minta.
 4. Render pratonton, semak frame (teks tidak terpotong, watak jelas), betulkan, kemudian render penuh + audio.
 5. Hasilkan thumbnail (tajuk utama sahaja): `node tools/thumbnail_journey.js <projek> <saat close-up> out/thumb.png "ATAS" "BAWAH"` dan cadangan caption + hashtag.
-6. Semak mp4 akhir (saiz, durasi, audio, ejaan, rujukan), kemudian jadualkan pos awam ke TikTok @knownow661 melalui **Zernio** pada 12:00 tengah hari atau 7:00 malam MYT, dengan label AI ditutup (pilihan pengguna). Satu pos bagi setiap episod; semak senarai pos dahulu. Jika semakan gagal atau Zernio tiada, jangan pos.
+6. Semak mp4 akhir (saiz, durasi, audio, ejaan, rujukan), kemudian jadualkan pos awam ke TikTok @knownow661 melalui **Zernio** pada 8:00 pagi, 12:00 tengah hari atau 8:00 malam MYT (ikut larian), dengan label AI ditutup (pilihan pengguna). Satu pos bagi setiap episod; semak senarai pos dahulu. Jika semakan gagal atau Zernio tiada, jangan pos.
 7. Hantar video, thumbnail, caption dan status pos kepada pengguna. Tambah satu baris ke `log.md` dan commit + push kod episod (bukan fail mp4).
