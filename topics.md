@@ -10,7 +10,7 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 05 Skrin vs Main Bersama (masa skrin kanak-kanak kecil)
 - [x] 06 Ugut vs Pilihan (memberi pilihan terhad kepada anak)
 - [x] 07 Bandingkan vs Hargai (membandingkan anak dengan adik-beradik)
-- [ ] 08 Malu vs Bimbing (memalukan anak di depan orang)
+- [x] 08 Malu vs Bimbing (memalukan anak di depan orang)
 - [ ] 09 Rutin vs Huru-hara (rutin tidur & pagi)
 - [ ] 10 Rasuah vs Ganjaran (hadiah untuk tingkah laku)
 - [ ] 11 Takut vs Selamat (kelekatan / attachment)
