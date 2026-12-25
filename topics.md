@@ -13,7 +13,7 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 08 Malu vs Bimbing (memalukan anak di depan orang)
 - [x] 09 Rutin vs Huru-hara (rutin tidur & pagi)
 - [x] 10 Rasuah vs Ganjaran (dibuat sebagai "Upah vs Terima Kasih": upah lawan penghargaan)
-- [ ] 11 Takut vs Selamat (kelekatan / attachment)
+- [x] 11 Takut vs Selamat (kelekatan / attachment)
 - [ ] 12 Leter vs Soalan (bertanya, bukan berceramah)
 - [ ] 13 Hukum vs Akibat Semula Jadi (natural consequences)
 - [ ] 14 Lindungi Lebih vs Berdikari (overprotective parenting)

@@ -15,3 +15,4 @@
 | 2026-12-24 | 08 | Malu vs Bimbing | perjalanan (episodes/08-malu-bimbing; simbol: mata yang memerhati makin banyak / rama-rama yang makin banyak) |
 | 2026-12-25 | 09 | Rutin vs Huru-hara | perjalanan (episodes/09-rutin-huruhara; simbol: benang kusut yang makin besar / benang dirajut jadi skarf dan selimut) |
 | 2026-12-25 | 10 | Upah vs Terima Kasih | perjalanan (episodes/10-upah-terimakasih; simbol: tanda harga yang makin besar / belon hati yang makin banyak) |
+| 2026-12-25 | 11 | Takut vs Selamat | perjalanan (episodes/11-takut-selamat; simbol: awan ribut yang makin besar / payung yang makin besar) |
