@@ -17,3 +17,4 @@
 | 2026-12-25 | 10 | Upah vs Terima Kasih | perjalanan (episodes/10-upah-terimakasih; simbol: tanda harga yang makin besar / belon hati yang makin banyak) |
 | 2026-12-25 | 11 | Takut vs Selamat | perjalanan (episodes/11-takut-selamat; simbol: awan ribut yang makin besar / payung yang makin besar) |
 | 2026-12-26 | 12 | Leter vs Soalan | perjalanan (episodes/12-leter-soalan; simbol: corong pembesar suara yang makin besar / telefon tin yang makin penuh cerita) |
+| 2026-12-26 | 13 | Hukum vs Baiki | perjalanan (episodes/13-hukum-baiki; simbol: kad merah pengadil yang makin besar / kotak alat yang makin penuh) |

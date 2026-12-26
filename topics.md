@@ -15,7 +15,7 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 10 Rasuah vs Ganjaran (dibuat sebagai "Upah vs Terima Kasih": upah lawan penghargaan)
 - [x] 11 Takut vs Selamat (kelekatan / attachment)
 - [x] 12 Leter vs Soalan (bertanya, bukan berceramah)
-- [ ] 13 Hukum vs Akibat Semula Jadi (natural consequences)
+- [x] 13 Hukum vs Akibat Semula Jadi (dibuat sebagai "Hukum vs Baiki": hukuman lawan akibat yang berkaitan, iaitu membaiki kesilapan)
 - [ ] 14 Lindungi Lebih vs Berdikari (overprotective parenting)
 - [ ] 15 Telefon Ibu Bapa vs Perhatian (technoference)
 - [ ] 16 Gaduh Depan Anak vs Damai (konflik ibu bapa)
