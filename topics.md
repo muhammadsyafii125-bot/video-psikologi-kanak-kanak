@@ -16,7 +16,7 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 11 Takut vs Selamat (kelekatan / attachment)
 - [x] 12 Leter vs Soalan (bertanya, bukan berceramah)
 - [x] 13 Hukum vs Akibat Semula Jadi (dibuat sebagai "Hukum vs Baiki": hukuman lawan akibat yang berkaitan, iaitu membaiki kesilapan)
-- [ ] 14 Lindungi Lebih vs Berdikari (overprotective parenting)
+- [x] 14 Lindungi Lebih vs Berdikari (dibuat sebagai "Lindungi vs Berdikari")
 - [ ] 15 Telefon Ibu Bapa vs Perhatian (technoference)
 - [ ] 16 Gaduh Depan Anak vs Damai (konflik ibu bapa)
 - [ ] 17 Label vs Tingkah Laku ("budak nakal")
