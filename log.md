@@ -22,3 +22,4 @@
 | 2026-12-27 | 15 | Telefon vs Perhatian | perjalanan (episodes/15-telefon-perhatian; simbol: lencana notifikasi merah yang makin besar / buruj bintang yang jadi hati) |
 | 2026-12-27 | 16 | Gaduh vs Damai | perjalanan (episodes/16-gaduh-damai; simbol: langit kaca yang makin retak / retakan yang ditampal emas) |
 | 2026-12-27 | 17 | Label vs Tingkah Laku | perjalanan (episodes/17-label-tingkahlaku; simbol: pelekat nama "SAYA NAKAL" yang makin banyak / jigsaw potret anak yang makin lengkap) |
+| 2026-12-28 | 18 | Tergesa vs Sabar | perjalanan (episodes/18-tergesa-sabar; simbol: jam randik yang makin besar / anak tangga yang naik ke bintang) |
