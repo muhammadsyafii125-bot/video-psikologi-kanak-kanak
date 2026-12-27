@@ -20,3 +20,4 @@
 | 2026-12-26 | 13 | Hukum vs Baiki | perjalanan (episodes/13-hukum-baiki; simbol: kad merah pengadil yang makin besar / kotak alat yang makin penuh) |
 | 2026-12-26 | 14 | Lindungi vs Berdikari | perjalanan (episodes/14-lindungi-berdikari; simbol: buih kaca yang makin tebal / gugusan kunci yang makin banyak) |
 | 2026-12-27 | 15 | Telefon vs Perhatian | perjalanan (episodes/15-telefon-perhatian; simbol: lencana notifikasi merah yang makin besar / buruj bintang yang jadi hati) |
+| 2026-12-27 | 16 | Gaduh vs Damai | perjalanan (episodes/16-gaduh-damai; simbol: langit kaca yang makin retak / retakan yang ditampal emas) |
