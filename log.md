@@ -23,4 +23,4 @@
 | 2026-12-27 | 16 | Gaduh vs Damai | perjalanan (episodes/16-gaduh-damai; simbol: langit kaca yang makin retak / retakan yang ditampal emas) |
 | 2026-12-27 | 17 | Label vs Tingkah Laku | perjalanan (episodes/17-label-tingkahlaku; simbol: pelekat nama "SAYA NAKAL" yang makin banyak / jigsaw potret anak yang makin lengkap) |
 | 2026-12-28 | 18 | Tergesa vs Sabar | perjalanan (episodes/18-tergesa-sabar; simbol: jam randik yang makin besar / anak tangga yang naik ke bintang) |
-| 2026-12-28 | 19 | Bosan vs Kreatif | perjalanan (episodes/19-bosan-kreatif; simbol: kunci putar di belakang anak yang makin besar / kotak kosong jadi kapal, robot dan burung, dengan lukisan kapur hidup di langit). BELUM dijadualkan oleh larian ini: alat Zernio tiada dalam sesi |
+| 2026-12-28 | 19 | Bosan vs Kreatif | perjalanan (episodes/19-bosan-kreatif; simbol: kunci putar di belakang anak yang makin besar / kotak kosong jadi kapal, robot dan burung, dengan lukisan kapur hidup di langit). Dipos lewat 12:41 tengah hari melalui Zernio kerana penyambung tiada semasa larian |
