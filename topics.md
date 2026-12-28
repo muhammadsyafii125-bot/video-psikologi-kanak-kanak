@@ -21,5 +21,5 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 16 Gaduh Depan Anak vs Damai (konflik ibu bapa) (dibuat sebagai "Gaduh vs Damai")
 - [x] 17 Label vs Tingkah Laku ("budak nakal")
 - [x] 18 Tergesa vs Sabar Menunggu (kemahiran urus kendiri) (dibuat sebagai "Tergesa vs Sabar")
-- [ ] 19 Bosan vs Kreatif (membiarkan anak bosan)
+- [x] 19 Bosan vs Kreatif (membiarkan anak bosan)
 - [ ] 20 Baca Sebelum Tidur vs Skrin Sebelum Tidur
