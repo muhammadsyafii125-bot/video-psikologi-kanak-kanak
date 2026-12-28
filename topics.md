@@ -22,4 +22,4 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 17 Label vs Tingkah Laku ("budak nakal")
 - [x] 18 Tergesa vs Sabar Menunggu (kemahiran urus kendiri) (dibuat sebagai "Tergesa vs Sabar")
 - [x] 19 Bosan vs Kreatif (membiarkan anak bosan)
-- [ ] 20 Baca Sebelum Tidur vs Skrin Sebelum Tidur
+- [x] 20 Baca Sebelum Tidur vs Skrin Sebelum Tidur (dibuat sebagai "Skrin vs Cerita")
