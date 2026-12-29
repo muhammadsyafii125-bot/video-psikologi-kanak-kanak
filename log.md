@@ -26,3 +26,4 @@
 | 2026-12-28 | 19 | Bosan vs Kreatif | perjalanan (episodes/19-bosan-kreatif; simbol: kunci putar di belakang anak yang makin besar / kotak kosong jadi kapal, robot dan burung, dengan lukisan kapur hidup di langit). Dipos lewat 12:41 tengah hari melalui Zernio kerana penyambung tiada semasa larian |
 | 2026-12-28 | 20 | Skrin vs Cerita | perjalanan (episodes/20-skrin-cerita; simbol: burung hantu bermata biru skrin yang makin besar / buku timbul Sang Kancil yang makin luas) |
 | 2026-12-29 | 21 | Janji Kosong vs Tepati Janji | perjalanan (episodes/21-janji-tepati; simbol: sarang labah-labah di hentian menunggu yang makin luas / kereta api kecil yang bertambah gerabak: bola, basikal, piala) |
+| 2026-12-29 | 22 | Paksa Minta Maaf vs Ajar Empati | perjalanan (episodes/22-paksa-empati; simbol: cop getah "MAAF" yang makin besar di antara dua beradik / pelangi yang makin banyak warna dari abang ke adik) |
