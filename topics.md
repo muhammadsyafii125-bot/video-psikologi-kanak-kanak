@@ -25,7 +25,7 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 20 Baca Sebelum Tidur vs Skrin Sebelum Tidur (dibuat sebagai "Skrin vs Cerita")
 - [x] 21 Janji Kosong vs Janji Ditepati (kepercayaan anak) (dibuat sebagai "Janji Kosong vs Tepati Janji")
 - [x] 22 Paksa Minta Maaf vs Ajar Empati
-- [ ] 23 Paksa Kongsi vs Ajar Giliran
+- [x] 23 Paksa Kongsi vs Ajar Giliran
 - [ ] 24 Paksa Habiskan Makanan vs Dengar Perut (isyarat kenyang anak)
 - [ ] 25 "Jangan Menangis" Anak Lelaki vs Benarkan Rasa (stereotaip emosi)
 - [ ] 26 Jadual Penuh vs Main Bebas (masa main tanpa struktur)
