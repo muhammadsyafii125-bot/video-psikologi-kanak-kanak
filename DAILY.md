@@ -26,3 +26,13 @@
 5. Hasilkan thumbnail (tajuk utama sahaja): `node tools/thumbnail_journey.js <projek> <saat close-up> out/thumb.png "ATAS" "BAWAH"` dan cadangan caption + hashtag.
 6. Semak mp4 akhir (saiz, durasi, audio, ejaan, rujukan), kemudian jadualkan pos awam ke TikTok @knownow661 melalui **Zernio** pada 7:00 pagi, 12:00 tengah hari atau 8:00 malam MYT (ikut larian), dengan label AI ditutup (pilihan pengguna). Satu pos bagi setiap episod; semak senarai pos dahulu. Jika semakan gagal atau Zernio tiada, jangan pos.
 7. Hantar video, thumbnail, caption dan status pos kepada pengguna. Tambah satu baris ke `log.md` dan commit + push kod episod (bukan fail mp4).
+
+## Penaja
+
+- **Ayat hebahan dalam kapsyen:** tambah SATU baris pendek sahaja, selepas isi kapsyen dan sebelum hashtag. Gilir antara tiga ayat ini supaya tidak sama dengan video sebelumnya:
+  - "📩 Nak nama anda dalam video seterusnya? DM kami."
+  - "📩 Ruang penaja dibuka. DM kami."
+  - "📩 Nak taja video seterusnya? DM kami."
+- Jangan tulis harga, dan jangan letak ayat ini dalam video. Jangan guna ayat ini pada video yang sudah ada penaja.
+- **Nama penaja:** baca `penaja.md` sebelum render. Jika ada baris belum guna yang sepadan dengan tarikh dan slot larian ini (atau "seterusnya"), tulis `episodes/NN-slug/sponsor.json` = `{"name":"<nama>"}` sebelum render; `render.js` akan memaparkan "Video ini ditaja oleh @nama". Semak nama itu jelas pada frame akhir. Tiada baris yang sepadan = tiada fail sponsor.json dan ruang kekal kosong.
+- Untuk video yang ada penaja sahaja, tambah `commercialContentType: "brand_content"` dalam tiktok_settings. Selepas pos berjaya, tanda baris itu sudah guna dalam `penaja.md`, dengan nombor episod. Satu nama untuk satu video sahaja.
