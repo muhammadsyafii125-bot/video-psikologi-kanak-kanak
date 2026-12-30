@@ -26,11 +26,11 @@ srv.listen(0, async () => {
   if (sp && sp.name) await p.evaluate(async ({ label, name }) => {
     const d = document.createElement('div'), s = (t, css) => { const e = document.createElement('div'); e.textContent = t; e.style.cssText = css; d.appendChild(e); return e; };
     // x >= 52 stays clear of the edge that tall phones crop; it sits on the dark band between the two panels
-    d.style.cssText = 'position:absolute;left:52px;top:607px;transform:translateY(-50%);z-index:5;padding:7px 16px 8px;border-radius:13px;background:rgba(10,15,42,.9);border:2px solid #f5c86b;font-family:Poppins;white-space:nowrap;line-height:1.2';
-    s(label || 'This video is sponsored by', 'font-weight:600;font-size:13px;color:#f5c86b');
-    const n = s(name, 'font-weight:800;font-size:23px;color:#fff;display:inline-block');
+    d.style.cssText = 'position:absolute;left:52px;top:607px;transform:translateY(-50%);z-index:5;padding:4px 9px 5px;border-radius:8px;background:rgba(10,15,42,.8);border:1px solid rgba(245,200,107,.75);font-family:Poppins;white-space:nowrap;line-height:1.2';
+    s(label || 'Video ini ditaja oleh', 'font-weight:600;font-size:10px;color:#f5c86b');
+    const n = s(name, 'font-weight:800;font-size:15px;color:#fff;display:inline-block');
     document.getElementById('stage').appendChild(d); await document.fonts.ready;
-    if (n.offsetWidth > 330) n.style.fontSize = Math.max(14, 23 * 330 / n.offsetWidth) + 'px';
+    if (n.offsetWidth > 240) n.style.fontSize = Math.max(11, 15 * 240 / n.offsetWidth) + 'px';
   }, sp);
   if (mode === 'preview') {
     fs.mkdirSync(out, { recursive: true });
