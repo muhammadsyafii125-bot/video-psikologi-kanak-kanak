@@ -35,4 +35,4 @@
   - "📩 Nak taja video seterusnya? DM kami."
 - Jangan tulis harga, dan jangan letak ayat ini dalam video. Jangan guna ayat ini pada video yang sudah ada penaja.
 - **Nama penaja:** baca `penaja.md` sebelum render. Jika ada baris belum guna yang sepadan dengan tarikh dan slot larian ini (atau "seterusnya"), tulis `episodes/NN-slug/sponsor.json` = `{"name":"<nama>"}` sebelum render; `render.js` akan memaparkan "Video ini ditaja oleh @nama". Semak nama itu jelas pada frame akhir. Tiada baris yang sepadan = tiada fail sponsor.json dan ruang kekal kosong.
-- Untuk video yang ada penaja sahaja, tambah `commercialContentType: "brand_content"` dalam tiktok_settings. Selepas pos berjaya, tanda baris itu sudah guna dalam `penaja.md`, dengan nombor episod. Satu nama untuk satu video sahaja.
+- Jangan tambah `commercialContentType` dalam tiktok_settings: pengguna memilih untuk tidak menghidupkan label kandungan berbayar TikTok (30 Dis 2026). Tulisan "Video ini ditaja oleh" dalam video mesti kekal jelas. Selepas pos berjaya, tanda baris itu sudah guna dalam `penaja.md`, dengan nombor episod. Satu nama untuk satu video sahaja.
