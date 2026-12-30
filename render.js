@@ -20,6 +20,18 @@ srv.listen(0, async () => {
   p.on('pageerror', e => console.log('PAGEERR', e.message));
   await p.goto(`http://localhost:${port}/${project}/index.html`); await p.waitForFunction(() => window.READY === true, null, { timeout: 60000 });
   const el = await p.$('#stage');
+  // Paid name tag: <project>/sponsor.json {"label":"Ditaja oleh","name":"..."}, or SPONSOR="..." for a test. No name, no tag.
+  const sf = path.join(ROOT, project, 'sponsor.json');
+  const sp = process.env.SPONSOR ? { name: process.env.SPONSOR } : fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')) : null;
+  if (sp && sp.name) await p.evaluate(async ({ label, name }) => {
+    const d = document.createElement('div'), s = (t, css) => { const e = document.createElement('div'); e.textContent = t; e.style.cssText = css; d.appendChild(e); return e; };
+    // x >= 52 stays clear of the edge that tall phones crop; it sits on the dark band between the two panels
+    d.style.cssText = 'position:absolute;left:52px;top:607px;transform:translateY(-50%);z-index:5;padding:7px 16px 8px;border-radius:13px;background:rgba(10,15,42,.9);border:2px solid #f5c86b;font-family:Poppins;white-space:nowrap;line-height:1.2';
+    s(label || 'Ditaja oleh', 'font-weight:600;font-size:13px;color:#f5c86b');
+    const n = s(name, 'font-weight:800;font-size:23px;color:#fff;display:inline-block');
+    document.getElementById('stage').appendChild(d); await document.fonts.ready;
+    if (n.offsetWidth > 330) n.style.fontSize = Math.max(14, 23 * 330 / n.offsetWidth) + 'px';
+  }, sp);
   if (mode === 'preview') {
     fs.mkdirSync(out, { recursive: true });
     const ts = (list || '2,6,10,14,18,22,26,30,34,38').split(',').map(Number);
