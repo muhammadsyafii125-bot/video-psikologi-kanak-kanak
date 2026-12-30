@@ -36,3 +36,10 @@
 - Jangan tulis harga, dan jangan letak ayat ini dalam video. Jangan guna ayat ini pada video yang sudah ada penaja.
 - **Nama penaja:** baca `penaja.md` sebelum render. Jika ada baris belum guna yang sepadan dengan tarikh dan slot larian ini (atau "seterusnya"), tulis `episodes/NN-slug/sponsor.json` = `{"name":"<nama>"}` sebelum render; `render.js` akan memaparkan "Video ini ditaja oleh @nama". Semak nama itu jelas pada frame akhir. Tiada baris yang sepadan = tiada fail sponsor.json dan ruang kekal kosong.
 - Jangan tambah `commercialContentType` dalam tiktok_settings: pengguna memilih untuk tidak menghidupkan label kandungan berbayar TikTok (30 Dis 2026). Tulisan "Video ini ditaja oleh" dalam video mesti kekal jelas. Selepas pos berjaya, tanda baris itu sudah guna dalam `penaja.md`, dengan nombor episod. Satu nama untuk satu video sahaja.
+
+## Poster di hujung video
+
+- Baca `poster.md` sebelum langkah semakan mp4 akhir. Jika ada baris belum guna yang sepadan dengan tarikh dan slot larian ini, sambung poster selepas audio siap digabung: `tools/endcard.sh <video_siap.mp4> <poster> <video_akhir.mp4> <saat>`. Pos dan hantar kepada pengguna fail yang ada poster.
+- Video dengan poster boleh jadi sehingga 54 saat (pengecualian kepada had 40–50 saat). Semak frame poster dan bunyi pada fail akhir. Muka kulit (cover) mesti daripada close-up, bukan poster.
+- Jangan ubah kapsyen kerana poster: jangan tulis harga, nombor telefon atau link WhatsApp.
+- Selepas pos berjaya, tukar status baris itu kepada "sudah guna (episod NN)". Tiada baris yang sepadan = tiada poster.
