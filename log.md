@@ -29,3 +29,4 @@
 | 2026-12-29 | 22 | Paksa Minta Maaf vs Ajar Empati | perjalanan (episodes/22-paksa-empati; simbol: cop getah "MAAF" yang makin besar di antara dua beradik / pelangi yang makin banyak warna dari abang ke adik) |
 | 2026-12-29 | 23 | Paksa Kongsi vs Ajar Giliran | perjalanan (episodes/23-paksa-giliran; simbol: cakar mesin "KONGSI" yang makin besar / roda Ferris yang makin besar dan makin banyak gondola; latar tapak pesta) |
 | 2026-12-30 | 24 | Paksa Habis vs Dengar Perut | perjalanan (episodes/24-habis-perut; simbol: menara pinggan penuh nasi yang makin tinggi / kompas perut "CUKUP" yang makin besar; latar rumah kampung, kenduri, warung; watak ayah dan anak lelaki) |
+| 2026-12-30 | 25 | Tahan Tangis vs Luah Rasa | perjalanan (episodes/25-tahan-tangis; simbol: balang kaca "TAHAN" berisi air mata yang makin besar / air pancut hati yang makin bertingkat; latar taman permainan, padang bola, beranda rumah atuk; watak ayah dan anak lelaki) |

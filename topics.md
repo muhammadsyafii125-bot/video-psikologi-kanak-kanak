@@ -27,7 +27,7 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 22 Paksa Minta Maaf vs Ajar Empati
 - [x] 23 Paksa Kongsi vs Ajar Giliran
 - [x] 24 Paksa Habiskan Makanan vs Dengar Perut (isyarat kenyang anak) (dibuat sebagai "Paksa Habis vs Dengar Perut")
-- [ ] 25 "Jangan Menangis" Anak Lelaki vs Benarkan Rasa (stereotaip emosi)
+- [x] 25 "Jangan Menangis" Anak Lelaki vs Benarkan Rasa (stereotaip emosi) (dibuat sebagai "Tahan Tangis vs Luah Rasa")
 - [ ] 26 Jadual Penuh vs Main Bebas (masa main tanpa struktur)
 - [ ] 27 Buat Semua vs Beri Tugas (kerja rumah dan tanggungjawab)
 - [ ] 28 Tidak Pernah Salah vs Minta Maaf pada Anak
