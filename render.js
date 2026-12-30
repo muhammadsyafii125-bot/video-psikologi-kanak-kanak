@@ -28,7 +28,7 @@ srv.listen(0, async () => {
     // x >= 52 stays clear of the edge that tall phones crop; it sits on the dark band between the two panels
     d.style.cssText = 'position:absolute;left:52px;top:607px;transform:translateY(-50%);z-index:5;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.6);font-family:Poppins;white-space:nowrap;line-height:1.2';
     s(label || 'Video ini ditaja oleh', 'font-weight:600;font-size:10px;color:#c9d3f2');
-    const n = s(name, 'font-weight:800;font-size:15px;color:#fff;display:inline-block');
+    const n = s(/^[^@\s]+$/.test(name) ? '@' + name : name, 'font-weight:800;font-size:15px;color:#fff;display:inline-block');
     document.getElementById('stage').appendChild(d); await document.fonts.ready;
     if (n.offsetWidth > 240) n.style.fontSize = Math.max(11, 15 * 240 / n.offsetWidth) + 'px';
   }, sp);
