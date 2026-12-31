@@ -32,4 +32,4 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 27 Buat Semua vs Beri Tugas (kerja rumah dan tanggungjawab)
 - [x] 28 Tidak Pernah Salah vs Minta Maaf pada Anak (dibuat sebagai "Tak Pernah Salah vs Minta Maaf")
 - [x] 29 Marah Markah vs Tanya Usaha (tekanan akademik)
-- [ ] 30 Pilih Kasih vs Adil (layanan adik-beradik)
+- [x] 30 Pilih Kasih vs Adil (layanan adik-beradik)
