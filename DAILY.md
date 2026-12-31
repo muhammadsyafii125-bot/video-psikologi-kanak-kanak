@@ -29,17 +29,12 @@
 
 ## Penaja
 
-- **Ayat hebahan dalam kapsyen:** tambah SATU baris pendek sahaja, selepas isi kapsyen dan sebelum hashtag. Gilir antara tiga ayat ini supaya tidak sama dengan video sebelumnya:
-  - "📩 Nak nama anda dalam video seterusnya? DM kami."
-  - "📩 Ruang penaja dibuka. DM kami."
-  - "📩 Nak taja video seterusnya? DM kami."
-- Jangan tulis harga, dan jangan letak ayat ini dalam video. Jangan guna ayat ini pada video yang sudah ada penaja.
+- **Jangan** letak ayat hebahan penaja dalam kapsyen (contoh "Ruang penaja dibuka", "Nak nama anda dalam video", "Nak taja video"). Pengguna minta ia dibuang pada 31 Dis 2026. Kapsyen: isi + soalan + hashtag sahaja.
 - **Nama penaja:** baca `penaja.md` sebelum render. Jika ada baris belum guna yang sepadan dengan tarikh dan slot larian ini (atau "seterusnya"), tulis `episodes/NN-slug/sponsor.json` = `{"name":"<nama>"}` sebelum render; `render.js` akan memaparkan "Video ini ditaja oleh @nama". Semak nama itu jelas pada frame akhir. Tiada baris yang sepadan = tiada fail sponsor.json dan ruang kekal kosong.
 - Jangan tambah `commercialContentType` dalam tiktok_settings: pengguna memilih untuk tidak menghidupkan label kandungan berbayar TikTok (30 Dis 2026). Tulisan "Video ini ditaja oleh" dalam video mesti kekal jelas. Selepas pos berjaya, tanda baris itu sudah guna dalam `penaja.md`, dengan nombor episod. Satu nama untuk satu video sahaja.
 
-## Poster di hujung video
+## Poster di hujung video (wajib, setiap video)
 
-- Baca `poster.md` sebelum langkah semakan mp4 akhir. Jika ada baris belum guna yang sepadan dengan tarikh dan slot larian ini, sambung poster selepas audio siap digabung: `tools/endcard.sh <video_siap.mp4> <poster> <video_akhir.mp4> <saat>`. Pos dan hantar kepada pengguna fail yang ada poster.
-- Video dengan poster boleh jadi sehingga 54 saat (pengecualian kepada had 40–50 saat). Semak frame poster dan bunyi pada fail akhir. Muka kulit (cover) mesti daripada close-up, bukan poster.
+- Pengguna minta poster diletakkan pada **setiap** video (31 Dis 2026). Baca `poster.md` untuk poster yang aktif. Selepas audio siap digabung, dan sebelum semakan mp4 akhir, jalankan: `tools/endcard.sh <video_siap.mp4> <poster> <video_akhir.mp4> <saat>`. Pos dan hantar kepada pengguna fail yang ada poster.
+- Video dengan poster boleh jadi sehingga 54 saat (pengecualian kepada had 40–50 saat, yang dikira tanpa poster). Semak frame poster dan bunyi pada fail akhir. Gambar muka (cover) mesti daripada close-up, bukan poster.
 - Jangan ubah kapsyen kerana poster: jangan tulis harga, nombor telefon atau link WhatsApp.
-- Selepas pos berjaya, tukar status baris itu kepada "sudah guna (episod NN)". Tiada baris yang sepadan = tiada poster.
