@@ -35,7 +35,7 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 30 Pilih Kasih vs Adil (layanan adik-beradik)
 - [x] 31 Intip vs Tanya (privasi anak: diari, beg, telefon)
 - [x] 32 Ejek Takut vs Teman Hadapi (ketakutan anak: gelap, air, pentas)
-- [ ] 33 Potong Cakap vs Beri Masa (anak lambat bercakap atau gagap mencari kata)
+- [x] 33 Potong Cakap vs Beri Masa (anak lambat bercakap atau gagap mencari kata)
 - [ ] 34 Gurau Kasar vs Gurau Mesra (usikan tentang badan dan rupa anak)
 - [ ] 35 Paksa Salam Peluk vs Hormat Badan (autonomi badan anak)
 - [ ] 36 Ketawakan Soalan vs Teroka Bersama (rasa ingin tahu anak)
