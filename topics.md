@@ -37,7 +37,7 @@ Status: [x] sudah dibuat, [ ] belum.
 - [x] 32 Ejek Takut vs Teman Hadapi (ketakutan anak: gelap, air, pentas)
 - [x] 33 Potong Cakap vs Beri Masa (anak lambat bercakap atau gagap mencari kata)
 - [x] 34 Gurau Kasar vs Gurau Mesra (usikan tentang badan dan rupa anak)
-- [ ] 35 Paksa Salam Peluk vs Hormat Badan (autonomi badan anak)
+- [x] 35 Paksa Salam Peluk vs Hormat Badan (autonomi badan anak) (dibuat sebagai "Paksa Peluk vs Beri Pilihan")
 - [ ] 36 Ketawakan Soalan vs Teroka Bersama (rasa ingin tahu anak)
 - [ ] 37 Selesaikan Terus vs Beri Petunjuk (scaffolding semasa anak buntu)
 - [ ] 38 Impian Ibu Ayah vs Minat Anak (memaksa cita-cita)
